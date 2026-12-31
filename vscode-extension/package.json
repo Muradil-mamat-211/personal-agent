@@ -1,0 +1,366 @@
+{
+  "name": "personal-agent-vscode",
+  "displayName": "Personal Agent · 多智能体工坊",
+  "description": "在 VS Code 中直接创建、监控、追问、审查并验收你的 Personal Agent 多智能体任务，原生打开与对比已验收产物。",
+  "version": "0.1.0",
+  "publisher": "personal-agent-local",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "AI",
+    "Debuggers"
+  ],
+  "keywords": [
+    "personal-agent",
+    "multi-agent",
+    "orchestration",
+    "codex",
+    "antigravity",
+    "claude"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "personal-agent",
+          "title": "Personal Agent",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "personal-agent": [
+        {
+          "type": "webview",
+          "id": "personalAgent.sidebar",
+          "name": "快捷控制台",
+          "contextualTitle": "M 控制台"
+        },
+        {
+          "id": "personalAgent.missions",
+          "name": "任务列表",
+          "contextualTitle": "M 任务",
+          "icon": "media/activity-icon.svg"
+        },
+        {
+          "id": "personalAgent.crew",
+          "name": "智能体与工具",
+          "contextualTitle": "M 阵容",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "personalAgent.refresh",
+        "title": "刷新任务与状态",
+        "category": "Personal Agent",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "personalAgent.quickMenu",
+        "title": "快捷菜单",
+        "category": "Personal Agent",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "personalAgent.newTask",
+        "title": "新建交办任务",
+        "category": "Personal Agent",
+        "icon": "$(add)"
+      },
+      {
+        "command": "personalAgent.newTaskFromSelection",
+        "title": "使用选中内容新建任务",
+        "category": "Personal Agent",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "personalAgent.newTaskWithWorkspace",
+        "title": "附带当前工作区快照新建任务（终端）",
+        "category": "Personal Agent",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "personalAgent.askAboutSelection",
+        "title": "就选中内容追问当前任务主控",
+        "category": "Personal Agent",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "personalAgent.openStudio",
+        "title": "打开完整工作台",
+        "category": "Personal Agent",
+        "icon": "$(layout)"
+      },
+      {
+        "command": "personalAgent.openSkills",
+        "title": "Skills 管理（Agent 偏好）",
+        "category": "Personal Agent",
+        "icon": "$(settings)"
+      },
+      {
+        "command": "personalAgent.openMission",
+        "title": "打开任务工坊面板",
+        "category": "Personal Agent",
+        "icon": "$(layout-panel)"
+      },
+      {
+        "command": "personalAgent.openDemo",
+        "title": "打开协作演练示例 (DEMO)",
+        "category": "Personal Agent",
+        "icon": "$(play-circle)"
+      },
+      {
+        "command": "personalAgent.pauseMission",
+        "title": "暂停派发",
+        "category": "Personal Agent",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "personalAgent.resumeMission",
+        "title": "恢复派发",
+        "category": "Personal Agent",
+        "icon": "$(debug-continue)"
+      },
+      {
+        "command": "personalAgent.cancelMission",
+        "title": "取消任务",
+        "category": "Personal Agent",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "personalAgent.askMission",
+        "title": "追问主控",
+        "category": "Personal Agent",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "personalAgent.answerQuestion",
+        "title": "回复待处理问题",
+        "category": "Personal Agent",
+        "icon": "$(question)"
+      },
+      {
+        "command": "personalAgent.openArtifact",
+        "title": "在编辑器打开产物",
+        "category": "Personal Agent",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "personalAgent.diffArtifact",
+        "title": "将产物与工作区文件对比",
+        "category": "Personal Agent",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "personalAgent.saveArtifact",
+        "title": "保存产物到本地…",
+        "category": "Personal Agent",
+        "icon": "$(save-as)"
+      },
+      {
+        "command": "personalAgent.copyMissionId",
+        "title": "复制任务 ID",
+        "category": "Personal Agent",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "personalAgent.openWeb",
+        "title": "在浏览器打开网页工坊",
+        "category": "Personal Agent",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "personalAgent.startServer",
+        "title": "启动本地双模型工作台 (./pa start)",
+        "category": "Personal Agent",
+        "icon": "$(server-process)"
+      },
+      {
+        "command": "personalAgent.runDoctor",
+        "title": "运行 ACP 握手检查 (./pa doctor)",
+        "category": "Personal Agent",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "personalAgent.openTeamConfig",
+        "title": "打开智能体配置 (team.json)",
+        "category": "Personal Agent",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "personalAgent.openAssistantTerminal",
+        "title": "在终端连接主控会话 (./pa assistant)",
+        "category": "Personal Agent",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "personalAgent.configureServerUrl",
+        "title": "切换服务地址",
+        "category": "Personal Agent",
+        "icon": "$(link)"
+      },
+      {
+        "command": "personalAgent.openSettings",
+        "title": "打开插件设置",
+        "category": "Personal Agent",
+        "icon": "$(gear)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "personalAgent.newTask",
+          "when": "view == personalAgent.missions",
+          "group": "navigation@1"
+        },
+        {
+          "command": "personalAgent.refresh",
+          "when": "view == personalAgent.missions",
+          "group": "navigation@2"
+        },
+        {
+          "command": "personalAgent.openWeb",
+          "when": "view == personalAgent.missions",
+          "group": "navigation@3"
+        },
+        {
+          "command": "personalAgent.openStudio",
+          "when": "view == personalAgent.sidebar",
+          "group": "navigation@0"
+        },
+        {
+          "command": "personalAgent.openSettings",
+          "when": "view == personalAgent.sidebar",
+          "group": "navigation@2"
+        },
+        {
+          "command": "personalAgent.refresh",
+          "when": "view == personalAgent.sidebar",
+          "group": "navigation@1"
+        },
+        {
+          "command": "personalAgent.openTeamConfig",
+          "when": "view == personalAgent.crew",
+          "group": "navigation@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "personalAgent.openMission",
+          "when": "view == personalAgent.missions && viewItem =~ /^mission:/",
+          "group": "inline@1"
+        },
+        {
+          "command": "personalAgent.pauseMission",
+          "when": "view == personalAgent.missions && viewItem == mission:active",
+          "group": "inline@2"
+        },
+        {
+          "command": "personalAgent.resumeMission",
+          "when": "view == personalAgent.missions && viewItem == mission:paused",
+          "group": "inline@2"
+        },
+        {
+          "command": "personalAgent.askMission",
+          "when": "view == personalAgent.missions && viewItem =~ /^mission:(active|paused)$/",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "personalAgent.cancelMission",
+          "when": "view == personalAgent.missions && viewItem =~ /^mission:(active|paused)$/",
+          "group": "1_actions@2"
+        },
+        {
+          "command": "personalAgent.openAssistantTerminal",
+          "when": "view == personalAgent.missions && viewItem =~ /^mission:(active|paused|ended)$/",
+          "group": "2_tools@1"
+        },
+        {
+          "command": "personalAgent.copyMissionId",
+          "when": "view == personalAgent.missions && viewItem =~ /^mission:/",
+          "group": "2_tools@2"
+        },
+        {
+          "command": "personalAgent.answerQuestion",
+          "when": "view == personalAgent.missions && viewItem == question",
+          "group": "inline@1"
+        },
+        {
+          "command": "personalAgent.openArtifact",
+          "when": "view == personalAgent.missions && viewItem == artifact",
+          "group": "inline@1"
+        },
+        {
+          "command": "personalAgent.diffArtifact",
+          "when": "view == personalAgent.missions && viewItem == artifact",
+          "group": "inline@2"
+        },
+        {
+          "command": "personalAgent.saveArtifact",
+          "when": "view == personalAgent.missions && viewItem == artifact",
+          "group": "1_actions@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "personalAgent.newTaskFromSelection",
+          "when": "editorHasSelection",
+          "group": "9_cutcopypaste@90"
+        },
+        {
+          "command": "personalAgent.askAboutSelection",
+          "when": "editorHasSelection",
+          "group": "9_cutcopypaste@91"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Personal Agent",
+      "properties": {
+        "personalAgent.serverUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:3108",
+          "description": "Personal Agent 本地工作台地址（仅限本机 127.0.0.1 或 localhost，./pa start 默认使用 3108）。"
+        },
+        "personalAgent.pollIntervalMs": {
+          "type": "number",
+          "default": 3000,
+          "minimum": 1000,
+          "maximum": 30000,
+          "description": "存在进行中任务时的轮询间隔（毫秒）。"
+        },
+        "personalAgent.notifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "任务完成、阻塞、需要回答或超时/取消时显示 VS Code 通知。"
+        },
+        "personalAgent.repoPath": {
+          "type": "string",
+          "default": "",
+          "description": "Personal Agent 仓库路径；留空时自动从当前打开的工作区中查找。"
+        },
+        "personalAgent.tasksDir": {
+          "type": "string",
+          "default": "",
+          "description": "本地任务状态目录（PA_TASKS）；留空时根据服务端口自动推断。"
+        },
+        "personalAgent.includeSelectionContext": {
+          "type": "boolean",
+          "default": true,
+          "description": "从编辑器创建任务或追问时自动附带文件路径、行号与代码块语言。"
+        }
+      }
+    }
+  }
+}

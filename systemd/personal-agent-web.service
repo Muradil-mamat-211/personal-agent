@@ -1,0 +1,19 @@
+[Unit]
+Description=Personal Agent local workbench
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/workspace/personal-agent
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-%h/.config/personal-agent/env
+ExecStart=%h/workspace/personal-agent/pa start
+Restart=on-failure
+RestartSec=6
+KillMode=control-group
+UMask=0077
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target

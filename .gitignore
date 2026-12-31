@@ -1,0 +1,12 @@
+node_modules/
+.pa/
+.env
+*.sqlite*
+*.sock
+.web-test/
+
+logs/
+*.vsix
+*.log
+.env.*
+tests/out/

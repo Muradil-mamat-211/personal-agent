@@ -1,0 +1,41 @@
+{
+  "deepInterview": false,
+  "codexMemoryRoles": [],
+  "codexEvidence": "auto",
+  "parallel": 2,
+  "turnSeconds": 1200,
+  "staleSeconds": 480,
+  "maxRework": 3,
+  "planRevisions": 2,
+  "maxSelfChecks": 2,
+  "reportSeconds": 3600,
+  "agents": {
+    "claude": {
+      "enabled": false,
+      "slots": 1,
+      "skills": ["coding", "research", "writing", "analysis"],
+      "command": ["claude-agent-acp"]
+    },
+    "codex": {
+      "enabled": true,
+      "slots": 2,
+      "skills": ["coding", "analysis", "writing", "testing"],
+      "command": ["codex-acp"],
+      "profile": {
+        "model": "gpt-6-luna",
+        "effort": "low"
+      }
+    },
+    "antigravity": {
+      "enabled": true,
+      "slots": 1,
+      "skills": ["coding", "research", "analysis", "writing", "browser", "visual"],
+      "command": ["agy", "acp"],
+      "profile": {
+        "model": "gemini-4-hydrogen",
+        "effort": "low"
+      }
+    }
+  },
+  "planner": "antigravity"
+}

@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+root="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+cmd="${1:-help}"
+shift || true
+if [[ "$cmd" == duo ]]; then
+  export PA_CONFIG="$root/config/duo"
+  exec "$root/pa" "$@"
+fi
+case "$cmd" in
+ phone) [[ -f "$root/node_modules/qrcode/package.json" ]] || { echo "请先运行 ./pa setup 安装配对依赖" >&2; exit 1; }; exec node "$root/src/phone.js" ;;
+ start)
+    cd "$root"
+    export PA_PORT="${PA_PORT:-3108}"
+    export PA_TASKS="${PA_TASKS:-$HOME/.local/state/personal-agent-duo}"
+    node -e 'const [major,minor]=process.versions.node.split(".").map(Number); if(major<22 || major===22&&minor<19){console.error("需要 Node.js 22.19 或更高版本");process.exit(1)}'
+    if [[ ! -x node_modules/.bin/codex-acp || ! -f node_modules/minisearch/package.json || ! -f node_modules/gpt-tokenizer/package.json ]];then "$root/pa" setup; fi
+    command -v agy >/dev/null || { echo "请先安装 Antigravity CLI 并登录，确保 agy 在 PATH 中" >&2; exit 1; }
+    command -v flock >/dev/null || { echo "需要 Linux util-linux 的 flock" >&2; exit 1; }
+    exec "$root/pa" duo web --live --recover
+    ;;
+ setup) cd "$root"; exec npm ci --no-fund --no-audit ;;
+ check-memory) exec node "$root/src/check-memory.js" "$@" ;;
+ help|--help|-h)
+    cat <<'HELP'
+./pa start                          启动双模型工作台 127.0.0.1:3108 并恢复交办
+./pa phone                          已登录 Tailscale 后在私网开启手机扫码配对
+./pa setup                          安装锁定版本的依赖，要求 Node.js 22.19+
+./pa duo web --live                 本地工作台，Hydrogen 规划、Luna 主控与验收
+./pa duo run DIR "任务" [SOURCE]     同一双模型配置，最低思考档位
+./pa check-memory [--full] [--discovery]     真实 ACP 记忆读取测试，会消耗两种模型额度
+./pa preview PLAN.json [CHOICES.json]  离线检查计划、候选人和可选分配
+./pa web                            启动本机网页控制台
+./pa doctor [--profiles]            检查 ACP 适配器握手，可选型号和档位回读
+./pa demo                           本地模拟演练，不需要账号
+./pa deepseek-test [--compare]      真实 DeepSeek 分配测试，可能计费
+./pa live-critic                     真实 DeepSeek 规划与 Codex 审查、执行、验收，可能计费
+./pa run DIR "任务" [SOURCE]         创建并前台执行，DIR 应是新目录
+./pa init DIR "任务" [SOURCE]        单独建立交办
+./pa up DIR                         前台运行已有交办的两个服务
+./pa manager DIR | ./pa serve DIR   分别启动两个服务
+./pa assistant DIR                  连接主控的同一个主控会话
+./pa ask DIR "问题"                  追问，回复记入事件
+./pa console DIR                    旧交办兼容终端
+./pa status DIR | ./pa events DIR   查看报告或流水
+./pa pause DIR | ./pa resume DIR    暂停或恢复新派发
+./pa clarify DIR JOB_ID "回答"        回答规划阶段的澄清问题
+./pa message DIR TASK "补充指令"     优先实时插话，否则在安全边界续接
+./pa continue DIR TASK "反馈"       继续已经阻塞的 Worker
+./pa export DIR                     刷新报告和事件 JSONL
+./pa checkpoint DIR                 查看主会话、压缩点、未决策与在途操作
+./pa replies DIR                    查看主会话追问回复
+./pa jobs DIR                       查看投递状态与失败原因
+./pa assignment DIR                 查看各任务的执行者、直接依赖和分配理由
+./pa recall DIR full|codex|antigravity|claude [关键词]   检索同项目历史经验
+./pa usage DIR                      只读汇总本地 Codex 各会话用量
+./pa evidence DIR TASK [--details]  核对版本并查看证据摘要或具体记录
+./pa complete-review DIR TASK       旧任务同版本补全验收漏项
+./pa reverify DIR TASK PROOF.json    为证据不足的同版成果补证复验一次
+./pa retry-setup DIR JOB_ID         仅重试未发出的连接失败
+./pa retry-assignment DIR           重新请求主控分配
+./pa cancel DIR                     取消本次交办
+HELP
+ ;;
+ web) exec node "$root/src/web.js" "$@" ;;
+ live-critic) exec node "$root/examples/live-critic.js" ;;
+ deepseek-test) exec node "$root/examples/deepseek-check.js" "$@" ;;
+ demo) exec node "$root/examples/demo.js" ;;
+ console)
+    export PA_CONSOLE=1
+    export PA_STATE="$(realpath -- "$1")"
+    test -f "$PA_STATE/state.sqlite" || { echo '请先 init' >&2; exit 1; }
+    mkdir -p "$PA_STATE/assistant"; cd "$PA_STATE/assistant"
+    exec "$root/node_modules/.bin/pi" --no-approve --tools +grep,+ls,+find -e "$root/src/extension.js" "${@:2}"
+    ;;
+ run|up)
+    dir="${1:?请指定交办目录}"
+    if [[ "$cmd" == run ]];then node "$root/src/cli.js" init "$@"; fi
+    test -d "$dir" || { echo '请先 init' >&2; exit 1; }
+    exec flock --nonblock --no-fork "$dir" node "$root/src/host.js" "$dir"
+    ;;
+ *) exec node "$root/src/cli.js" "$cmd" "$@" ;;
+esac

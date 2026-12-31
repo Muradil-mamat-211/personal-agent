@@ -1,0 +1,20 @@
+[
+  {
+    "task": "units",
+    "needs": [],
+    "agent": "antigravity",
+    "reason": "Antigravity 可独立核对单位并编写说明"
+  },
+  {
+    "task": "amounts",
+    "needs": [],
+    "agent": "codex",
+    "reason": "需要测试能力，可与单位调研并行"
+  },
+  {
+    "task": "report",
+    "needs": ["amounts", "units"],
+    "agent": "codex",
+    "reason": "复用金额计算的专长完成集成，任务材料通过版本传递"
+  }
+]

@@ -1,0 +1,18 @@
+[Unit]
+Description=Personal Agent manager %i
+
+
+[Service]
+Type=simple
+WorkingDirectory=%h/workspace/personal-agent
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-%h/.config/personal-agent/env
+ExecStart=%h/workspace/personal-agent/pa manager %h/.local/state/personal-agent/%i
+Restart=on-failure
+RestartSec=5
+UMask=0077
+KillMode=control-group
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

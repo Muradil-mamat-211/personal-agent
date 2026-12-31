@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "web": {
+      "url": "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa",
+      "exposure": "direct",
+      "timeout": 12
+    },
+    "browser": {
+      "command": "npx",
+      "args": ["--yes", "@playwright/mcp@0.0.88", "--isolated", "--headless"],
+      "env": {
+        "PLAYWRIGHT_MCP_EXECUTABLE_PATH": "${PA_CHROME}"
+      },
+      "toolExposure": {
+        "browser_run_code_unsafe": "hidden"
+      },
+      "exposure": "direct"
+    },
+    "desktop": {
+      "command": "uvx",
+      "args": ["--python", "3.11", "--with", "mcp==1.30.0", "mcp-pyautogui==0.0.6"],
+      "env": {
+        "DISPLAY": "${PA_DISPLAY}",
+        "XAUTHORITY": "${PA_XAUTHORITY}",
+        "XDG_SESSION_TYPE": "x11"
+      },
+      "exposure": "direct"
+    }
+  }
+}

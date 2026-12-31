@@ -1,0 +1,10 @@
+{
+ "goal":"对样例金额 100 和 250 分生成一份可复核的元单位报告",
+ "constraints":["仅处理给定样例，金额保留两位小数"],
+ "tasks":[
+  {"id":"amounts","work":"把 100 和 250 分转换成元，生成 values.csv","requires":["testing"],"needs":[],"outputs":["values.csv"],"checks":["两行金额分别为 1.00 和 2.50"]},
+  {"id":"units","work":"编写单位说明","requires":["research"],"needs":[],"outputs":["units.md"],"checks":["说明一元为 100 分"]},
+  {"id":"report","work":"合并两份上游交付，逐项列值、单位和总额","requires":["writing"],"needs":["amounts","units"],"outputs":["report.md"],"checks":["列出两条金额和换算关系"]}
+ ],
+ "final":"report","acceptance":["报告总额等于 3.50 元"]
+}

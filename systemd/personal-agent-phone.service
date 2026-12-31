@@ -1,0 +1,26 @@
+[Unit]
+Description=Personal Agent private mobile pairing gateway
+After=tailscaled.service network-online.target
+Wants=tailscaled.service
+StartLimitIntervalSec=180
+StartLimitBurst=4
+
+[Service]
+Type=simple
+WorkingDirectory=/root/workspace/personal-agent
+UMask=0077
+RuntimeDirectory=personal-agent-phone
+RuntimeDirectoryMode=0700
+StandardOutput=null
+StandardError=inherit
+Environment=PA_PORT=3108
+ExecStart=/bin/bash -ec 'until /usr/bin/tailscale status --json 2>/dev/null | /usr/bin/python3 -c "import json,sys;sys.exit(json.load(sys.stdin).get(\\"BackendState\\")!=\\"Running\\")" 2>/dev/null && /usr/bin/curl -fs --max-time 4 http://127.0.0.1:3108/api/list >/dev/null; do sleep 5; done; exec ./pa phone >/run/personal-agent-phone/pair 2>&1'
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/run/personal-agent-phone
+
+[Install]
+WantedBy=multi-user.target

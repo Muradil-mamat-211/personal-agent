@@ -1,0 +1,132 @@
+{
+  "agentMemory": "# Agent Memory\n\n这是可手工编辑的示例偏好。若存在多个合格的执行者，优先按任务目标、主要交付件和以下偏好匹配。硬性能力和配额见 team.json。\n\n- claude 适合跨材料调研、需求分析、文档撰写。来源核对工作请留下原文位置。\n- codex 适合实现接口、复现失败、数值计算、回归测试和集成。处理代码交付时优先考虑它。\n- antigravity 适合界面交互和可视化。仅在适配器与图形环境完成配置后启用。\n",
+  "parallel": 2,
+  "plan": {
+    "goal": "对样例金额 100 和 250 分生成一份可复核的元单位报告",
+    "constraints": [
+      "仅处理给定样例，金额保留两位小数"
+    ],
+    "tasks": [
+      {
+        "id": "amounts",
+        "work": "把 100 和 250 分转换成元，生成 values.csv",
+        "requires": [
+          "testing"
+        ],
+        "needs": [],
+        "outputs": [
+          "values.csv"
+        ],
+        "checks": [
+          "两行金额分别为 1.00 和 2.50"
+        ]
+      },
+      {
+        "id": "units",
+        "work": "编写单位说明",
+        "requires": [
+          "research"
+        ],
+        "needs": [],
+        "outputs": [
+          "units.md"
+        ],
+        "checks": [
+          "说明一元为 100 分"
+        ]
+      },
+      {
+        "id": "report",
+        "work": "合并两份上游交付，逐项列值、单位和总额",
+        "requires": [
+          "writing"
+        ],
+        "needs": [
+          "amounts",
+          "units"
+        ],
+        "outputs": [
+          "report.md"
+        ],
+        "checks": [
+          "列出两条金额和换算关系"
+        ]
+      }
+    ],
+    "final": "report",
+    "acceptance": [
+      "报告总额等于 3.50 元"
+    ]
+  },
+  "candidates": [
+    {
+      "task": "amounts",
+      "stage": 1,
+      "chain": 2,
+      "eligible": [
+        {
+          "name": "codex",
+          "skills": [
+            "coding",
+            "analysis",
+            "writing",
+            "testing"
+          ],
+          "capacity": 2,
+          "busy": 0,
+          "reservedFor": []
+        }
+      ]
+    },
+    {
+      "task": "units",
+      "stage": 1,
+      "chain": 2,
+      "eligible": [
+        {
+          "name": "claude",
+          "skills": [
+            "coding",
+            "research",
+            "writing",
+            "analysis"
+          ],
+          "capacity": 1,
+          "busy": 0,
+          "reservedFor": []
+        }
+      ]
+    },
+    {
+      "task": "report",
+      "stage": 2,
+      "chain": 1,
+      "eligible": [
+        {
+          "name": "claude",
+          "skills": [
+            "coding",
+            "research",
+            "writing",
+            "analysis"
+          ],
+          "capacity": 1,
+          "busy": 0,
+          "reservedFor": []
+        },
+        {
+          "name": "codex",
+          "skills": [
+            "coding",
+            "analysis",
+            "writing",
+            "testing"
+          ],
+          "capacity": 2,
+          "busy": 0,
+          "reservedFor": []
+        }
+      ]
+    }
+  ]
+}
