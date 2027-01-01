@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 252" width="1200" height="252" role="img" aria-labelledby="title desc">
+<title id="title">Personal Agent</title>
+<desc id="desc">Long-running multi-agent workflows. Two independent branches converge on one verified result.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#0b1325"/><stop offset="1" stop-color="#102e3b"/></linearGradient>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#5eead4" opacity=".19"/></pattern>
+</defs>
+<rect width="1200" height="252" rx="22" fill="url(#bg)"/>
+<rect x="640" width="560" height="252" rx="22" fill="url(#dots)"/>
+<g transform="translate(45 42) scale(.4)">
+  <path
+    d="M20 136V32h28l42 51 42-51h28v104h-28V76l-42 51-42-51v60Z"
+    fill="#2DD4BF"
+    stroke="#0F172A"
+    stroke-linejoin="round"
+    stroke-width="5"
+  />
+  <path
+    d="M37 119V51h6l47 57 47-57h6v68"
+    fill="none"
+    stroke="#F8FAFC"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="4"
+  />
+  <path d="m145 8 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#F59E0B" />
+  <path d="m165 39 2.5 6.5L174 48l-6.5 2.5L165 57l-2.5-6.5L156 48l6.5-2.5Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.5" />
+</g>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="127" y="83" fill="#5eead4" font-size="17" font-weight="bold" letter-spacing="4">MULTI-AGENT ORCHESTRATION</text>
+<text x="53" y="159" fill="#f8fafc" font-weight="700" letter-spacing="-3" font-size="70">Personal Agent</text>
+<text x="57" y="204" fill="#c6d8e7" font-size="23">Long-running tasks with independent verification</text>
+</g>
+<g fill="none" stroke="#59cbbd" stroke-width="3">
+<path d="M661 126H715C764 126 746 60 797 60H908C961 60 943 126 995 126H1122 M715 126C764 126 746 192 797 192H908C961 192 943 126 995 126"/>
+</g>
+<g stroke="#5eead4" stroke-width="3" fill="#12283a">
+<circle cx="673" cy="126" r="15"/><circle cx="1010" cy="126" r="9"/>
+<rect x="823" y="36" width="60" height="48" rx="13"/><rect x="823" y="168" width="60" height="48" rx="13"/>
+<path d="M840 54h26m-26 11h16m-16 121h26m-26 11h16" stroke-linecap="round"/>
+</g>
+<circle cx="673" cy="126" r="6" fill="#5eead4"/>
+<circle cx="1110" cy="126" r="39" fill="#fbbf24" opacity=".13"/>
+<circle cx="1110" cy="126" r="26" fill="#fbbf24"/>
+<path d="m1098 126 8 8 16-17" stroke="#11263a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
