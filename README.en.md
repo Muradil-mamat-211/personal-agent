@@ -10,6 +10,8 @@
 
 Connect **Codex, Claude Code and Antigravity** over ACP. The active agents depend on the team configuration.
 
+![Personal Agent new task screen with agents, model selection and task input](docs/assets/new-task.png)
+
 <a id="demo"></a>
 ## Run the offline demo
 

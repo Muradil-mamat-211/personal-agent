@@ -10,6 +10,7 @@
 
 支持通过 ACP 接入 **Codex、Claude Code 和 Antigravity**。实际启用的组合由团队配置决定。
 
+![Personal Agent 新任务页面，展示智能体、模型选择和任务输入区](docs/assets/new-task.png)
 
 <a id="demo"></a>
 ## 先跑一次离线演示
