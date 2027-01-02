@@ -171,6 +171,8 @@
       : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
   const ended = (p) => ['DONE', 'CANCELLED', 'EXPIRED', 'INCOMPLETE'].includes(p);
+  const running = (p) =>
+    ['PLAN', 'ASSIGN', 'CRITIC', 'WORK', 'QUEUED', 'RUNNING', 'VERIFYING', 'REVISE'].includes(p);
   const states = {
     DONE: '已完成',
     PASSED: '已通过',
@@ -207,7 +209,7 @@
       ? 'good'
       : ['CANCELLED', 'EXPIRED', 'WAITING', 'PAUSE'].includes(p)
         ? 'dim'
-        : ['BLOCKED', 'CLARIFY', 'UNKNOWN'].includes(p)
+        : ['BLOCKED', 'CLARIFY', 'UNKNOWN', 'INCOMPLETE', 'DEFERRED', 'FAILED'].includes(p)
           ? 'warn'
           : 'blue';
   const status = (p) => `<span class="pill ${tone(p)}"><b></b>${h(states[p] || p)}</span>`;
@@ -1537,7 +1539,7 @@
         return `<button type="button" class="recent ${
           m?.id === r.id ? 'chosen' : ''
         }" data-do="task:${h(r.id)}"><span class="statusicon ${tn}">${i(
-          tn === 'good' ? 'done' : tn === 'blue' ? 'spin' : tn === 'warn' ? 'alert' : 'clock',
+          running(st) ? 'spin' : 'done',
           15
         )}</span><span class="rec-title">${h(title(r.title))}</span><time>${
           format(r.started, true).split(' ')[0]
@@ -2812,7 +2814,7 @@
         group: '最近任务',
         label: title(r.title, 42),
         hint: states[state(r)] || '',
-        icon: tone(state(r)) === 'good' ? 'done' : tone(state(r)) === 'blue' ? 'spin' : 'clock',
+        icon: running(state(r)) ? 'spin' : 'done',
         do: 'task:' + r.id,
       })),
     ];

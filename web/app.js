@@ -137,7 +137,7 @@
   };
   const label = (s) => labels[s] || s;
   const complete = (s) => ['DONE', 'PASSED'].includes(s);
-  const ended = (s) => ['DONE', 'CANCELLED', 'EXPIRED'].includes(s);
+  const ended = (s) => ['DONE', 'CANCELLED', 'EXPIRED', 'INCOMPLETE'].includes(s);
   const demoTitles = { amounts: '金额换算', units: '单位说明', report: '汇总报告' };
   let m,
     source,
